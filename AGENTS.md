@@ -6,6 +6,16 @@ A game on Clanker Engine, a 2D engine in Rust made for AI agents: everything is 
 
 The owner's brief, 2026-12-02: a top-down co-op roguelike zombie survival game in a medieval setting, with lots of spells and upgrades. Its details are not settled: the first session works them out with the owner, and building starts after. Write what is settled here, in this section, as it is settled.
 
+Settled:
+
+- 2026-12-02, the core loop: a wave holdout. The wizards hold one medieval map against zombies that come in waves, with a breather between waves, which is when upgrades are picked. Not a horde survivor with spells that cast themselves, and not a crawl through rooms.
+- 2026-12-03, levels: every wizard levels at the same rate, by the waves the team has held, never by what one wizard did: no kills, damage or pickups counted for a player.
+- 2026-12-03, late joiners: a player may join a match that is running. They watch until the wave ends, and in the breather they level their wizard up to where the others are, then play from the next wave. Who may join is `const JOIN_RUNNING: Joining = Joining::Friends` (the engine's A142): a friend of a player still in the match, or one such a player invited, and only in a seat no one took at the start. The seat's input is `Input::AWAY` until the frame they are played from.
+- 2026-12-03, a player who leaves: their wizard is gone at once. The waves are sized by the wizards in play, counted at the start of each wave and never changed during one. A player who comes back plays at once, with the picks they had, and does not wait for the breather.
+- 2026-12-03, wanted of the engine and not built at caaf8c9: a match that one player starts alone, for friends to join as it runs; and a seat a player left open to any newcomer the joining rule allows, not kept for the one who left. The engine has them as A143 and A144, proposed and waiting on the owner.
+- 2026-12-03, aiming: by the mouse. A spell has one of three shapes: fired from the wizard toward the pointer, lobbed to land where the pointer was, or a blast around the wizard that is not aimed.
+- 2026-12-03, casting: a wizard has three spell slots, on the left mouse button, the right mouse button and Space. What each casts is the spell the player chose for it, of any shape: no button is tied to a shape. A pick in the breather is a new spell for a slot or an upgrade to a spell in one; with every slot full, a new spell takes the place of the one the player chooses.
+
 It is also the engine's test of rollback over a direct link, A128 in the engine's `docs/decisions.md`: a co-op action game of two to four players on the desktop, whose matches go from player to player over iroh, with SpacetimeDB for sign-in, friends and the lobby. The guide's "Rollback matches" says how a game takes it: `const NETCODE: Netcode = Netcode::Rollback` and `play`'s feature `direct`. What A128 and A130 left untried is what this game is to find out, and a problem found there is the engine's to fix, not this game's to work around:
 
 - Two machines on two networks, with a NAT between them, and their clocks' drift.

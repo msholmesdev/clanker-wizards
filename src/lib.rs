@@ -43,6 +43,11 @@ impl Game for World {
     const NAME: &'static str = "wizards";
     const TITLE: &'static str = "Clanker Wizards";
 
+    /// A friend of a player in a running match may join it, in a seat no one took
+    /// at its start. The seat's input is `Input::AWAY` until the frame they are
+    /// played from; the game then holds them watching until the wave ends.
+    const JOIN_RUNNING: Joining = Joining::Friends;
+
     /// Every file in `assets/`, by its path from that folder,
     /// embedded with `include_bytes!`. A test fails on a file there that this list
     /// leaves out. None yet.
